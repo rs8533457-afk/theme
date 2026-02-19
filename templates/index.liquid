@@ -1,0 +1,391 @@
+{%- comment -%}
+  Maison Blanc - Homepage Template
+  
+  Combines hero, featured products, newsletter sections
+{%- endcomment -%}
+
+{% section 'hero' %}
+
+<!-- Featured Products Section -->
+<section class="featured-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">{{ section.settings.featured_label | default: 'New Arrivals' }}</div>
+      <h2 class="section-title">{{ section.settings.featured_title | default: 'Featured Collection' }}</h2>
+      <p class="section-subtitle">{{ section.settings.featured_subtitle | default: 'Handpicked selections from our latest releases' }}</p>
+    </div>
+
+    {% if section.settings.featured_collection %}
+      <div class="products-grid">
+        {% for product in section.settings.featured_collection.products limit: section.settings.featured_products_count %}
+          <div class="product-card" data-product-id="{{ product.id }}">
+            <div class="product-image">
+              {% if product.featured_image %}
+                <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}" loading="lazy">
+              {% endif %}
+            </div>
+            
+            <div class="product-label">{{ product.type }}</div>
+            <h3 class="product-name">{{ product.title }}</h3>
+            <p class="product-description">{{ product.description | strip_html | truncatewords: 10 }}</p>
+            
+            <div class="product-price">
+              {% if product.compare_at_price > product.price %}
+                <span style="text-decoration: line-through; opacity: 0.6;">{{ product.compare_at_price | money }}</span>
+                <span>{{ product.price | money }}</span>
+              {% else %}
+                <span>{{ product.price | money }}</span>
+              {% endif %}
+            </div>
+            
+            <div class="product-actions">
+              <form action="/cart/add" method="post" class="add-to-cart-form">
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+                <button type="submit" class="add-to-cart">Add to Cart</button>
+              </form>
+              <button class="wishlist-btn" title="Add to Wishlist">♡</button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <a href="/collections/all" class="view-all-btn">View Full Catalog →</a>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-container">
+      <h2 class="newsletter-title">{{ section.settings.newsletter_title | default: 'Stay Connected' }}</h2>
+      <p class="newsletter-subtitle">{{ section.settings.newsletter_subtitle | default: 'Receive updates on new collections and exclusive offers' }}</p>
+      {% form 'customer-newsletter', id: 'NewsletterForm' %}
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" name="contact[email]" placeholder="{{ section.settings.newsletter_placeholder | default: 'Your email address' }}" required>
+          <button type="submit" class="newsletter-submit">Subscribe</button>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .featured-section {
+    padding: 120px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--color-text);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .section-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-gray);
+    font-weight: 200;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+
+  .product-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-border);
+    aspect-ratio: 3/4;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-gray);
+    font-size: 3rem;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-card:hover .product-image {
+    background: linear-gradient(135deg, var(--color-border), #2a2a28);
+    transform: scale(1.02);
+  }
+
+  .product-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--color-text);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .product-description {
+    font-size: 0.75rem;
+    color: var(--color-gray);
+    margin-bottom: 12px;
+    font-weight: 200;
+    line-height: 1.5;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--color-text);
+    margin-bottom: 16px;
+  }
+
+  .product-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .add-to-cart {
+    flex: 1;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: none;
+    padding: 12px 20px;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+
+  .add-to-cart:hover {
+    background: var(--color-accent-light, #c9a876);
+    transform: translateY(-2px);
+  }
+
+  .wishlist-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-gray);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 1.2rem;
+  }
+
+  .wishlist-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: transparent;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    padding: 16px 32px;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 300;
+    transition: all 0.3s;
+    margin: 0 auto;
+    text-decoration: none;
+  }
+
+  .view-all-btn:hover {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .newsletter-section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .newsletter-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .newsletter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .newsletter-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-gray);
+    margin-bottom: 40px;
+    font-weight: 200;
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .newsletter-input {
+    padding: 16px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+
+  .newsletter-input::placeholder {
+    color: var(--color-gray);
+  }
+
+  .newsletter-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .newsletter-submit {
+    padding: 16px;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    border: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+
+  .newsletter-submit:hover {
+    background: var(--color-accent-light, #c9a876);
+  }
+
+  @media (max-width: 768px) {
+    .featured-section {
+      padding: 60px 0;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .newsletter-section {
+      padding: 60px 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Homepage",
+  "settings": [
+    {
+      "type": "text",
+      "id": "featured_label",
+      "label": "Featured Section Label",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "Featured Section Title",
+      "default": "Featured Collection"
+    },
+    {
+      "type": "textarea",
+      "id": "featured_subtitle",
+      "label": "Featured Section Subtitle",
+      "default": "Handpicked selections from our latest releases"
+    },
+    {
+      "type": "collection",
+      "id": "featured_collection",
+      "label": "Collection to Display"
+    },
+    {
+      "type": "range",
+      "id": "featured_products_count",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Number of Products to Show",
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "Stay Connected"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_subtitle",
+      "label": "Newsletter Subtitle",
+      "default": "Receive updates on new collections and exclusive offers"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email Placeholder",
+      "default": "Your email address"
+    }
+  ]
+}
+{% endschema %}

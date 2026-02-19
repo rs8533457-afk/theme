@@ -1,0 +1,157 @@
+{%- comment -%}
+  Maison Blanc - Footer Section
+{%- endcomment -%}
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>Shop</h3>
+        <a href="/collections/all">All Products</a>
+        <a href="/collections/women">Women</a>
+        <a href="/collections/men">Men</a>
+        <a href="/collections/accessories">Accessories</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="/pages/contact">Contact Us</a>
+        <a href="/policies/shipping-policy">Shipping Info</a>
+        <a href="/policies/refund-policy">Returns</a>
+        <a href="/pages/faq">FAQ</a>
+      </div>
+      <div class="footer-column">
+        <h3>About</h3>
+        <a href="/pages/about">Our Story</a>
+        <a href="/pages/sustainability">Sustainability</a>
+        <a href="/pages/artisans">Artisans</a>
+        <a href="/pages/press">Press</a>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <a href="/policies/privacy-policy">Privacy Policy</a>
+        <a href="/policies/terms-of-service">Terms of Service</a>
+        <a href="/policies/cookie-policy">Cookies</a>
+        <a href="/pages/accessibility">Accessibility</a>
+      </div>
+    </div>
+
+    <div class="footer-divider"></div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }}. All rights reserved.</p>
+      <div class="social-links">
+        {% if settings.social_instagram %}
+          <a href="{{ settings.social_instagram }}" target="_blank">Instagram</a>
+        {% endif %}
+        {% if settings.social_pinterest %}
+          <a href="{{ settings.social_pinterest }}" target="_blank">Pinterest</a>
+        {% endif %}
+        {% if settings.social_tiktok %}
+          <a href="{{ settings.social_tiktok }}" target="_blank">TikTok</a>
+        {% endif %}
+        {% if settings.social_facebook %}
+          <a href="{{ settings.social_facebook }}" target="_blank">Facebook</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--color-footer-bg, #0f0f0d);
+    border-top: 1px solid var(--color-border);
+    padding: 80px 0 40px;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+
+  .footer-column h3 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .footer-column a {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-gray);
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+    font-weight: 200;
+  }
+
+  .footer-column a:hover {
+    color: var(--color-text);
+  }
+
+  .footer-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin-bottom: 40px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--color-gray);
+    letter-spacing: 0.1em;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .social-links a {
+    color: var(--color-gray);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .social-links a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .footer-content {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-content {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Footer"
+    }
+  ]
+}
+{% endschema %}
