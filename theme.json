@@ -1,0 +1,25 @@
+{
+  "name": "Maison Blanc Luxury",
+  "description": "A minimalist luxury fashion theme with elegant animations and sophisticated styling",
+  "version": "1.0.0",
+  "author": "Maison Blanc",
+  "email": "support@maisonblanc.com",
+  "website": "https://www.maisonblanc.com",
+  "shopify_theme_id": null,
+  "presets": {
+    "Luxury": {
+      "color_background": "#0a0a0a",
+      "color_text": "#f8f6f2",
+      "color_accent": "#b8986a",
+      "font_heading_family": "cormorant_garamond_n3",
+      "font_body_family": "raleway_n3"
+    },
+    "Modern": {
+      "color_background": "#ffffff",
+      "color_text": "#000000",
+      "color_accent": "#b8986a",
+      "font_heading_family": "cormorant_garamond_n3",
+      "font_body_family": "raleway_n3"
+    }
+  }
+}

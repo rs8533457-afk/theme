@@ -1,0 +1,290 @@
+{
+  "store": {
+    "name": "Maison Blanc",
+    "description": "Luxury Fashion Store - Quiet Luxury, Refined Simplicity, Timeless Form",
+    "location": "Paris",
+    "year_founded": 2015,
+    "collection_season": "2025-26",
+    "pieces_count": 24
+  },
+  "colors": {
+    "primary_dark": "#0a0a0a",
+    "primary_light": "#f8f6f2",
+    "accent_gold": "#b8986a",
+    "accent_gold_light": "#c9a876",
+    "accent_ivory": "#e8e4dd",
+    "secondary_gray": "#8a8680",
+    "secondary_gray_light": "#a9a39d",
+    "border_color": "#3a3a38",
+    "footer_bg": "#0f0f0d"
+  },
+  "typography": {
+    "serif_family": "'Cormorant Garamond', serif",
+    "sans_serif_family": "'Raleway', sans-serif",
+    "headings": {
+      "h1": {
+        "size": "4rem-8.5rem",
+        "weight": 300,
+        "letter_spacing": "-0.01em"
+      },
+      "h2": {
+        "size": "2rem-4rem",
+        "weight": 300,
+        "letter_spacing": "0em"
+      },
+      "h3": {
+        "size": "1.5rem",
+        "weight": 300,
+        "letter_spacing": "0em"
+      }
+    },
+    "body": {
+      "size": "0.9rem",
+      "weight": 300,
+      "line_height": "1.6",
+      "letter_spacing": "0.05em"
+    }
+  },
+  "hero": {
+    "enabled": true,
+    "label": "Luxury Fashion — Paris",
+    "main_title": ["Maison", "Blanc"],
+    "tagline": "Quiet luxury · Refined simplicity · Timeless form",
+    "cta_primary": {
+      "text": "Discover Collection",
+      "action": "scroll_to_products"
+    },
+    "cta_secondary": {
+      "text": "View Lookbook",
+      "link": "/lookbook"
+    },
+    "season_label": "Collection",
+    "season_value": "2025 – 26",
+    "counter_value": 24,
+    "counter_label": "Pieces",
+    "scroll_text": "Scroll"
+  },
+  "navigation": {
+    "logo": {
+      "main": "Maison",
+      "secondary": "Blanc",
+      "secondary_style": "italic"
+    },
+    "menu": [
+      {
+        "label": "Shop",
+        "link": "#shop",
+        "active": false
+      },
+      {
+        "label": "About",
+        "link": "#about",
+        "active": false
+      },
+      {
+        "label": "Lookbook",
+        "link": "#lookbook",
+        "active": false
+      },
+      {
+        "label": "Contact",
+        "link": "#contact",
+        "active": false
+      }
+    ]
+  },
+  "featured_products": [
+    {
+      "id": 1,
+      "name": "Silk Drape Gown",
+      "category": "Dress",
+      "description": "Luxurious Italian silk with subtle draping details",
+      "price": 1850,
+      "sale_price": null,
+      "image": "👗"
+    },
+    {
+      "id": 2,
+      "name": "Wool Structured Jacket",
+      "category": "Jacket",
+      "description": "Tailored with precision cuts and premium wool finish",
+      "price": 1200,
+      "sale_price": null,
+      "image": "👔"
+    },
+    {
+      "id": 3,
+      "name": "Minimal Heel Pump",
+      "category": "Footwear",
+      "description": "Handcrafted leather with architectural heel design",
+      "price": 650,
+      "sale_price": null,
+      "image": "👠"
+    },
+    {
+      "id": 4,
+      "name": "Leather Tote",
+      "category": "Accessories",
+      "description": "Minimalist design with vegetable-tanned leather",
+      "price": 920,
+      "sale_price": null,
+      "image": "👜"
+    },
+    {
+      "id": 5,
+      "name": "Cashmere Wrap",
+      "category": "Accessories",
+      "description": "Pure cashmere with hand-stitched edges",
+      "price": 480,
+      "sale_price": null,
+      "image": "🧣"
+    },
+    {
+      "id": 6,
+      "name": "Gold Minimal Ring",
+      "category": "Fine Jewelry",
+      "description": "Delicate 18k gold band with geometric form",
+      "price": 1100,
+      "sale_price": null,
+      "image": "💍"
+    }
+  ],
+  "sections": {
+    "featured": {
+      "enabled": true,
+      "label": "New Arrivals",
+      "title": "Featured Collection",
+      "subtitle": "Handpicked selections from our latest releases",
+      "cta_text": "View Full Catalog →",
+      "cta_link": "/collections/all"
+    },
+    "about": {
+      "enabled": true,
+      "title": "Maison Blanc Atelier",
+      "content": [
+        "Established in Paris in 2015, Maison Blanc represents a new era of luxury fashion—one built on timeless principles rather than fleeting trends. Each piece in our collection is carefully crafted by experienced artisans using only the finest materials.",
+        "We believe in the power of quiet luxury: garments that speak through their perfect proportions, exquisite fabrics, and impeccable craftsmanship. Every detail matters, from the hand-stitched seams to the selection of buttons sourced from the most traditional makers in Europe."
+      ],
+      "cta_text": "Read Our Story",
+      "cta_link": "/pages/about"
+    },
+    "newsletter": {
+      "enabled": true,
+      "title": "Stay Connected",
+      "subtitle": "Receive updates on new collections and exclusive offers",
+      "input_placeholder": "Your email address",
+      "button_text": "Subscribe"
+    }
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "Shop",
+        "links": [
+          {"label": "Women", "url": "/collections/women"},
+          {"label": "Men", "url": "/collections/men"},
+          {"label": "Accessories", "url": "/collections/accessories"},
+          {"label": "Jewelry", "url": "/collections/jewelry"}
+        ]
+      },
+      {
+        "title": "Support",
+        "links": [
+          {"label": "Contact Us", "url": "/contact"},
+          {"label": "Shipping Info", "url": "/pages/shipping"},
+          {"label": "Returns", "url": "/pages/returns"},
+          {"label": "FAQ", "url": "/pages/faq"}
+        ]
+      },
+      {
+        "title": "About",
+        "links": [
+          {"label": "Our Story", "url": "/pages/about"},
+          {"label": "Sustainability", "url": "/pages/sustainability"},
+          {"label": "Artisans", "url": "/pages/artisans"},
+          {"label": "Press", "url": "/pages/press"}
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          {"label": "Privacy Policy", "url": "/policies/privacy-policy"},
+          {"label": "Terms of Service", "url": "/policies/terms-of-service"},
+          {"label": "Cookies", "url": "/policies/cookie-policy"},
+          {"label": "Accessibility", "url": "/pages/accessibility"}
+        ]
+      }
+    ],
+    "social": [
+      {"platform": "Instagram", "url": "https://instagram.com/maisonblanc"},
+      {"platform": "Pinterest", "url": "https://pinterest.com/maisonblanc"},
+      {"platform": "TikTok", "url": "https://tiktok.com/@maisonblanc"},
+      {"platform": "Facebook", "url": "https://facebook.com/maisonblanc"}
+    ],
+    "copyright": "Maison Blanc. All rights reserved."
+  },
+  "animations": {
+    "hero_text_reveal": {
+      "duration": "1.1s",
+      "delay": "0.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+    },
+    "fade_in": {
+      "duration": "1s",
+      "easing": "ease"
+    },
+    "light_shift": {
+      "duration": "8s",
+      "easing": "ease-in-out",
+      "loop": true
+    },
+    "fabric_float": {
+      "duration": "10s",
+      "easing": "ease-in-out",
+      "loop": true
+    }
+  },
+  "breakpoints": {
+    "mobile": 480,
+    "tablet": 768,
+    "desktop": 1024,
+    "large_desktop": 1400
+  },
+  "performance": {
+    "font_optimization": true,
+    "image_optimization": true,
+    "lazy_loading": true,
+    "css_animations_only": true,
+    "minimal_javascript": true
+  },
+  "seo": {
+    "title": "Maison Blanc – Luxury Fashion Store",
+    "description": "Discover quiet luxury and timeless fashion. Handcrafted pieces from Maison Blanc - established 2015 in Paris.",
+    "keywords": [
+      "luxury fashion",
+      "designer clothing",
+      "quiet luxury",
+      "Paris fashion",
+      "handcrafted clothing",
+      "premium accessories"
+    ]
+  },
+  "integrations": {
+    "shopify": {
+      "enabled": true,
+      "collection": "featured",
+      "cart_enabled": true,
+      "customer_accounts": true
+    },
+    "analytics": {
+      "google_analytics": false,
+      "facebook_pixel": false,
+      "custom_tracking": false
+    },
+    "email_marketing": {
+      "mailchimp": false,
+      "klaviyo": false,
+      "custom_api": false
+    }
+  }
+}

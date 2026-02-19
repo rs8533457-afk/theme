@@ -1,0 +1,530 @@
+{%- comment -%}
+  Maison Blanc - Hero Section
+  
+  Full-screen hero with animations
+  Customizable through settings_schema.json
+{%- endcomment -%}
+
+<section class="hero" id="hero">
+  <!-- Background -->
+  <div class="video-bg"></div>
+
+  <!-- Fabric silhouette -->
+  <div class="fabric"><div class="fabric-inner"></div></div>
+
+  <!-- Editorial lines -->
+  <div class="lines">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <!-- Corner marks -->
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Season badge -->
+  <div class="season">
+    <span>Collection</span>
+    <span>{{ section.settings.hero_season | default: '2025 – 26' }}</span>
+  </div>
+
+  <!-- Main content -->
+  <div class="content">
+    <div class="label">
+      <span></span>{{ section.settings.hero_label | default: 'Luxury Fashion' }} — {{ settings.store_city | default: 'Paris' }}
+    </div>
+    <div class="wordmark">
+      {%- assign words = section.settings.hero_title | default: 'Maison Blanc' | split: ' ' -%}
+      {%- for word in words -%}
+        <span class="word">{{ word }}</span>
+      {%- endfor -%}
+    </div>
+    <span class="divider"></span>
+    <div class="tagline">{{ settings.tagline | default: 'Quiet luxury · Refined simplicity · Timeless form' }}</div>
+    <div class="cta-group">
+      <a href="{{ section.settings.hero_cta_primary_url | default: '/collections/all' }}" class="cta-btn">
+        <span>{{ section.settings.hero_cta_primary | default: 'Discover Collection' }}</span>
+      </a>
+      <a href="{{ section.settings.hero_cta_secondary_url | default: '/pages/lookbook' }}" class="cta-link">
+        {{ section.settings.hero_cta_secondary | default: 'View Lookbook' }}
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+
+  <!-- Counter -->
+  <div class="counter">
+    <div class="num">{{ settings.pieces_count | default: 24 }}</div>
+    <div class="label-sm">Pieces</div>
+  </div>
+</section>
+
+<script>
+  // Generate particles
+  document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('particles');
+    if (container) {
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDuration = (14 + Math.random() * 20) + 's';
+        p.style.animationDelay = (Math.random() * 12) + 's';
+        p.style.opacity = 0;
+        container.appendChild(p);
+      }
+    }
+
+    // Parallax effect
+    const fabric = document.querySelector('.fabric');
+    const content = document.querySelector('.content');
+    if (fabric && content) {
+      document.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 18;
+        const y = (e.clientY / window.innerHeight - 0.5) * 12;
+        fabric.style.transform = `translate(${x * 0.4}px, ${y * 0.3}px)`;
+        content.style.transform = `translate(${-x * 0.15}px, ${-y * 0.1}px)`;
+      });
+    }
+  });
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 80px;
+  }
+
+  .video-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0f0f0f 0%, #1a1a18 40%, #0e0e0b 100%);
+    z-index: 0;
+  }
+
+  .video-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(184, 152, 106, 0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 30%, rgba(248, 246, 242, 0.04) 0%, transparent 60%);
+    animation: lightShift 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes lightShift {
+    0% { opacity: 0.6; transform: scale(1) translateX(0); }
+    50% { opacity: 1; transform: scale(1.05) translateX(2%); }
+    100% { opacity: 0.7; transform: scale(1) translateX(-1%); }
+  }
+
+  .fabric {
+    position: absolute;
+    right: 10%;
+    top: 0;
+    bottom: 0;
+    width: 38%;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .fabric-inner {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, transparent 0%, rgba(184, 152, 106, 0.04) 30%, rgba(248, 246, 242, 0.06) 50%, rgba(184, 152, 106, 0.03) 70%, transparent 100%);
+    clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+    animation: fabricFloat 10s ease-in-out infinite;
+  }
+
+  @keyframes fabricFloat {
+    0%, 100% { clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%); opacity: 0.8; }
+    50% { clip-path: polygon(12% 0%, 100% 0%, 88% 100%, 2% 100%); opacity: 1; }
+  }
+
+  .lines {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(184, 152, 106, 0.15), transparent);
+    transform: scaleY(0);
+    transform-origin: top;
+    animation: lineReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .line:nth-child(1) { left: 8%; animation-delay: 0.2s; }
+  .line:nth-child(2) { left: 33%; animation-delay: 0.5s; }
+  .line:nth-child(3) { right: 33%; animation-delay: 0.7s; }
+  .line:nth-child(4) { right: 8%; animation-delay: 0.4s; }
+
+  @keyframes lineReveal {
+    to { transform: scaleY(1); }
+  }
+
+  .corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards;
+  }
+
+  .corner::before, .corner::after {
+    content: '';
+    position: absolute;
+    background: {{ settings.color_accent }};
+  }
+
+  .corner::before { width: 100%; height: 1px; top: 0; left: 0; }
+  .corner::after { width: 1px; height: 100%; top: 0; left: 0; }
+
+  .corner.tl { top: 32px; left: 32px; animation-delay: 1.2s; }
+  .corner.tr { top: 32px; right: 32px; transform: rotate(90deg); animation-delay: 1.3s; }
+  .corner.bl { bottom: 32px; left: 32px; transform: rotate(-90deg); animation-delay: 1.4s; }
+  .corner.br { bottom: 32px; right: 32px; transform: rotate(180deg); animation-delay: 1.5s; }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .content {
+    position: relative;
+    z-index: 2;
+    text-align: left;
+    width: 100%;
+    max-width: 900px;
+    padding: 0 8%;
+  }
+
+  .label {
+    display: inline-block;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    color: {{ settings.color_accent }};
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+    margin-bottom: 28px;
+  }
+
+  .label span {
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: {{ settings.color_accent }};
+    vertical-align: middle;
+    margin-right: 12px;
+    margin-bottom: 1px;
+  }
+
+  .wordmark {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(4rem, 9vw, 8.5rem);
+    line-height: 0.9;
+    color: {{ settings.color_text }};
+    letter-spacing: -0.01em;
+    overflow: hidden;
+  }
+
+  .wordmark .word {
+    display: block;
+    opacity: 0;
+    transform: translateY(110%);
+    animation: wordRise 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .wordmark .word:nth-child(1) { animation-delay: 0.8s; }
+  .wordmark .word:nth-child(2) { animation-delay: 1.0s; }
+
+  @keyframes wordRise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .divider {
+    display: block;
+    width: 0;
+    height: 1px;
+    background: rgba(184, 152, 106, 0.4);
+    margin: 24px 0;
+    animation: expandLine 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+  }
+
+  @keyframes expandLine { to { width: 120px; } }
+
+  .tagline {
+    margin-top: 32px;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+    letter-spacing: 0.28em;
+    color: {{ settings.color_gray }};
+    text-transform: uppercase;
+    opacity: 0;
+    animation: rise 1s ease 1.5s forwards;
+  }
+
+  .cta-group {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 48px;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: rise 1s ease 1.8s forwards;
+  }
+
+  .cta-btn {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--color-bg);
+    background: {{ settings.color_text }};
+    border: none;
+    padding: 16px 36px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s;
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: {{ settings.color_accent }};
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 0;
+  }
+
+  .cta-btn:hover::after { transform: translateX(0); }
+  .cta-btn:hover { color: {{ settings.color_text }}; }
+  .cta-btn span { position: relative; z-index: 1; }
+
+  .cta-link {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: {{ settings.color_gray }};
+    border-bottom: 1px solid rgba(138, 134, 128, 0.3);
+    padding-bottom: 2px;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .cta-link:hover {
+    color: {{ settings.color_text }};
+    border-color: {{ settings.color_text }};
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 2.4s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: {{ settings.color_gray }};
+    font-weight: 300;
+  }
+
+  .scroll-dot {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, {{ settings.color_accent }}, transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  .counter {
+    position: absolute;
+    right: 8%;
+    bottom: 44px;
+    z-index: 3;
+    text-align: right;
+    opacity: 0;
+    animation: fadeIn 1s ease 2.2s forwards;
+  }
+
+  .counter .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(248, 246, 242, 0.12);
+    line-height: 1;
+  }
+
+  .counter .label-sm {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: {{ settings.color_gray }};
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .season {
+    position: absolute;
+    top: 44px;
+    right: 8%;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeIn 0.8s ease 1.6s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .season span {
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: {{ settings.color_accent }};
+    font-weight: 300;
+  }
+
+  .particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(184, 152, 106, 0.4);
+    animation: particleFloat linear infinite;
+  }
+
+  @keyframes particleFloat {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      margin-top: 0;
+      height: 80vh;
+    }
+
+    .wordmark {
+      font-size: clamp(2rem, 5vw, 4rem);
+    }
+
+    .fabric {
+      display: none;
+    }
+
+    .cta-group {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_label",
+      "label": "Hero Label",
+      "default": "Luxury Fashion"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Maison Blanc"
+    },
+    {
+      "type": "text",
+      "id": "hero_season",
+      "label": "Collection Season",
+      "default": "2025 – 26"
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_primary",
+      "label": "Primary CTA Text",
+      "default": "Discover Collection"
+    },
+    {
+      "type": "url",
+      "id": "hero_cta_primary_url",
+      "label": "Primary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "hero_cta_secondary",
+      "label": "Secondary CTA Text",
+      "default": "View Lookbook"
+    },
+    {
+      "type": "url",
+      "id": "hero_cta_secondary_url",
+      "label": "Secondary CTA Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Section"
+    }
+  ]
+}
+{% endschema %}

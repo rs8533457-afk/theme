@@ -1,0 +1,275 @@
+[
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background Color",
+        "default": "#0a0a0a"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text Color",
+        "default": "#f8f6f2"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent Color (Gold)",
+        "default": "#b8986a"
+      },
+      {
+        "type": "color",
+        "id": "color_gray",
+        "label": "Secondary Text Color",
+        "default": "#8a8680"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border Color",
+        "default": "#3a3a38"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading Font",
+        "default": "cormorant_garamond_n3"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body Font",
+        "default": "raleway_n3"
+      },
+      {
+        "type": "range",
+        "id": "heading_size",
+        "min": 24,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "Heading Size",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "body_size",
+        "min": 12,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "label": "Body Font Size",
+        "default": 16
+      }
+    ]
+  },
+  {
+    "name": "Store Information",
+    "settings": [
+      {
+        "type": "text",
+        "id": "store_city",
+        "label": "Store Location City",
+        "default": "Paris"
+      },
+      {
+        "type": "text",
+        "id": "store_country",
+        "label": "Store Location Country",
+        "default": "France"
+      },
+      {
+        "type": "textarea",
+        "id": "tagline",
+        "label": "Brand Tagline",
+        "default": "Quiet luxury · Refined simplicity · Timeless form"
+      },
+      {
+        "type": "text",
+        "id": "collection_season",
+        "label": "Collection Season",
+        "default": "2025 – 26"
+      },
+      {
+        "type": "range",
+        "id": "pieces_count",
+        "min": 1,
+        "max": 100,
+        "step": 1,
+        "label": "Number of Pieces",
+        "default": 24
+      }
+    ]
+  },
+  {
+    "name": "Hero Section",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "hero_enable",
+        "label": "Enable Hero Section",
+        "default": true
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_image",
+        "label": "Hero Image (optional)"
+      },
+      {
+        "type": "text",
+        "id": "hero_label",
+        "label": "Hero Label",
+        "default": "Luxury Fashion"
+      },
+      {
+        "type": "textarea",
+        "id": "hero_content",
+        "label": "Hero Main Text",
+        "default": "Maison\nBlanc"
+      },
+      {
+        "type": "text",
+        "id": "hero_cta_primary",
+        "label": "Primary CTA Text",
+        "default": "Discover Collection"
+      },
+      {
+        "type": "url",
+        "id": "hero_cta_primary_url",
+        "label": "Primary CTA Link",
+        "default": "/collections/all"
+      },
+      {
+        "type": "text",
+        "id": "hero_cta_secondary",
+        "label": "Secondary CTA Text",
+        "default": "View Lookbook"
+      },
+      {
+        "type": "url",
+        "id": "hero_cta_secondary_url",
+        "label": "Secondary CTA Link",
+        "default": "/pages/lookbook"
+      }
+    ]
+  },
+  {
+    "name": "Featured Products",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "featured_enable",
+        "label": "Enable Featured Section",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "featured_collection",
+        "label": "Collection to Display"
+      },
+      {
+        "type": "range",
+        "id": "featured_products_count",
+        "min": 3,
+        "max": 12,
+        "step": 1,
+        "label": "Number of Products to Show",
+        "default": 6
+      },
+      {
+        "type": "text",
+        "id": "featured_title",
+        "label": "Section Title",
+        "default": "Featured Collection"
+      },
+      {
+        "type": "textarea",
+        "id": "featured_subtitle",
+        "label": "Section Subtitle",
+        "default": "Handpicked selections from our latest releases"
+      }
+    ]
+  },
+  {
+    "name": "Newsletter",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "newsletter_enable",
+        "label": "Enable Newsletter Section",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "newsletter_title",
+        "label": "Newsletter Title",
+        "default": "Stay Connected"
+      },
+      {
+        "type": "textarea",
+        "id": "newsletter_subtitle",
+        "label": "Newsletter Subtitle",
+        "default": "Receive updates on new collections and exclusive offers"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_placeholder",
+        "label": "Email Input Placeholder",
+        "default": "Your email address"
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "footer_menu",
+        "label": "Footer Menu"
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright",
+        "label": "Copyright Text",
+        "default": "Maison Blanc. All rights reserved."
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL",
+        "placeholder": "https://instagram.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest URL",
+        "placeholder": "https://pinterest.com/yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL",
+        "placeholder": "https://tiktok.com/@yourstore"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL",
+        "placeholder": "https://facebook.com/yourstore"
+      }
+    ]
+  }
+]
